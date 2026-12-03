@@ -27,16 +27,19 @@ export const Route = createFileRoute("/checkout")({
     ],
   }),
   component: CheckoutPage,
-  errorComponent: ({ error }) => (
-    <div className="min-h-screen flex items-center justify-center bg-solar-bg-alt p-5">
-      <div className="text-center max-w-md bg-white rounded-2xl border border-solar-border p-8 shadow-lg">
-        <h1 className="font-heading font-bold text-solar-deep text-2xl mb-3">
-          Não foi possível carregar o checkout
-        </h1>
-        <p className="text-solar-muted text-[15px]">{error.message}</p>
+  errorComponent: ({ error }) => {
+    const msg = error instanceof Error ? error.message : String(error ?? "");
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-solar-bg-alt p-5">
+        <div className="text-center max-w-md bg-white rounded-2xl border border-solar-border p-8 shadow-lg">
+          <h1 className="font-heading font-bold text-solar-deep text-2xl mb-3">
+            Não foi possível carregar o checkout
+          </h1>
+          <p className="text-solar-muted text-[15px]">{msg}</p>
+        </div>
       </div>
-    </div>
-  ),
+    );
+  },
   notFoundComponent: () => (
     <div className="min-h-screen flex items-center justify-center bg-solar-bg-alt p-5">
       <div className="text-center max-w-md bg-white rounded-2xl border border-solar-border p-8 shadow-lg">
